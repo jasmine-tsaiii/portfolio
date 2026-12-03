@@ -23,10 +23,10 @@ document.addEventListener('click', function (e) {
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Threads 脆海巡代操服務｜找到需求，人工把關回覆｜Jasmine Tsai</title>
-<meta name="description" content="Threads 脆海巡代操：先訪談服務與客群，由機器人協助找文，再由 Jasmine 親自篩選、調整與回覆。了解合作流程、方案與詢問方式。">
-<meta name="theme-color" content="#0c0b0a">
+<meta name="description" content="Threads 脆海巡代操：先訪談你的服務與客群，用工具協助找文，再由 Jasmine 親自篩選、調整留言，每則人工確認。方案每月 NT$15,800 起，可先免費找 3 篇看看。">
+<meta name="theme-color" content="#faf6ef">
 <meta property="og:title" content="Threads 脆海巡代操服務｜找到需求，人工把關回覆">
-<meta property="og:description" content="不只是幫你留言。從品牌定位、關鍵字監測、爆文預測到流量追蹤，透過脆海巡讓更多潛在客戶看見你。">
+<meta property="og:description" content="讓正在 Threads 上找推薦、問服務的人認識你。每則留言人工確認，每月 NT$15,800 起。">
 <meta property="og:image" content="https://jasmine.jas-soul.com/assets/img/og-threads.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -39,9 +39,7 @@ document.addEventListener('click', function (e) {
 <meta property="og:type" content="website">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Noto+Sans+TC:wght@300;400;500&family=Noto+Serif+TC:wght@300;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../style.css">
-<link rel="stylesheet" href="threads.css">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&family=Noto+Serif+TC:wght@500;700&display=swap" rel="stylesheet">
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -49,7 +47,7 @@ document.addEventListener('click', function (e) {
  "@id": "https://jasmine.jas-soul.com/threads/#service",
  "name": "Threads 脆海巡代操服務",
  "serviceType": "Threads 海巡留言代操",
- "description": "從品牌定位、關鍵字監測、爆文預測、專屬留言風格到流量追蹤，留言人工確認後才發出。",
+ "description": "從定位診斷、關鍵字監測、熱門話題提醒、專屬留言語氣到每月報告，留言人工確認後才發出。",
  "url": "https://jasmine.jas-soul.com/threads/",
  "image": "https://jasmine.jas-soul.com/assets/img/og-threads.jpg",
  "areaServed": {
@@ -71,468 +69,535 @@ document.addEventListener('click', function (e) {
   ]
  },
  "offers": [
-  {
-   "@type": "Offer",
-   "name": "輕量方案（60 則／月，三個月）",
-   "price": "36000",
-   "priceCurrency": "TWD",
-   "availability": "https://schema.org/InStock",
-   "url": "https://jasmine.jas-soul.com/threads/#pricing"
-  },
-  {
-   "@type": "Offer",
-   "name": "主力方案（80 則／月，三個月）",
-   "price": "45000",
-   "priceCurrency": "TWD",
-   "availability": "https://schema.org/InStock",
-   "url": "https://jasmine.jas-soul.com/threads/#pricing"
-  },
-  {
-   "@type": "Offer",
-   "name": "加量方案（100 則／月，三個月）",
-   "price": "54000",
-   "priceCurrency": "TWD",
-   "availability": "https://schema.org/InStock",
-   "url": "https://jasmine.jas-soul.com/threads/#pricing"
-  }
- ]
-}
+  {"@type": "Offer","name": "基礎方案（80 則／月，三個月）","price": "47400","priceCurrency": "TWD","availability": "https://schema.org/InStock","url": "https://jasmine.jas-soul.com/threads/#pricing"},
+  {"@type": "Offer","name": "主力方案（100 則／月＋受眾問題清單，三個月）","price": "59400","priceCurrency": "TWD","availability": "https://schema.org/InStock","url": "https://jasmine.jas-soul.com/threads/#pricing"},
+  {"@type": "Offer","name": "全方位方案（100 則／月＋每月 20 篇發文，三個月）","price": "86400","priceCurrency": "TWD","availability": "https://schema.org/InStock","url": "https://jasmine.jas-soul.com/threads/#pricing"}
+ ]}
 </script>
+<style>
+:root{
+  --bg:#faf6ef; --bg-2:#f3ece0; --card:#fffdf9;
+  --text:#2b241c; --dim:#6a5f51; --muted:#988c7c;
+  --gold:#c49a52; --gold-deep:#8a6626; --gold-soft:#f1e3c6;
+  --coral:#e07a5f; --sage:#7a9e7e; --sage-soft:#e3efe3; --coral-soft:#fbe6df;
+  --line:rgba(43,36,28,.1); --line-2:rgba(43,36,28,.18);
+  --serif:"Noto Serif TC","Songti TC",serif; --sans:"Noto Sans TC",-apple-system,"PingFang TC",system-ui,sans-serif;
+  --gutter:clamp(16px,4.5vw,64px); --ease:cubic-bezier(.22,1,.36,1); --io:cubic-bezier(.65,0,.35,1);
+  --shadow:0 20px 50px -28px rgba(90,64,24,.35);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--sans);font-weight:400;font-size:16px;line-height:1.75;letter-spacing:.02em;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+h1,h2,h3,h4{font-family:var(--serif);font-weight:700;letter-spacing:.03em;margin:0}
+h2{font-size:clamp(26px,3.3vw,40px);line-height:1.35}
+h3{font-size:clamp(18px,1.6vw,21px);line-height:1.5}
+p{margin:0}
+a{color:inherit}
+.wrap{width:min(100%,1160px);margin:0 auto;padding:0 var(--gutter)}
+.sec{padding:clamp(64px,10vh,108px) 0}
+.alt{background:var(--bg-2)}
+.kicker{display:block;font-size:14px;font-weight:500;letter-spacing:.12em;color:var(--gold-deep);margin-bottom:12px}
+.lead{color:var(--dim);margin-top:14px;max-width:40em;font-size:clamp(16px,1.4vw,18px)}
+.center{text-align:center}.center .lead{margin-inline:auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:14px 30px;border-radius:999px;background:var(--text);color:#fff;font-weight:500;text-decoration:none;letter-spacing:.06em;transition:transform .3s var(--ease),box-shadow .3s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 12px 24px -12px rgba(43,36,28,.6)}
+.btn.gold{background:var(--gold);color:#fff}
+.btn.ghost{background:transparent;color:var(--text);border:1.5px solid var(--line-2)}
+.todo{display:inline-block;padding:1px 8px;border:1px dashed var(--coral);border-radius:6px;color:var(--coral);font-size:12px;font-weight:500}
+.sample-bar{position:sticky;top:0;z-index:50;background:var(--text);color:#fff;text-align:center;font-size:13px;padding:6px 12px}
+.rv{opacity:0;transform:translateY(24px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.rv.in{opacity:1;transform:none}
+.stg>.rv:nth-child(2){transition-delay:.12s}.stg>.rv:nth-child(3){transition-delay:.24s}.stg>.rv:nth-child(4){transition-delay:.36s}
+
+/* 每段後面的行動區 */
+.mid-cta{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px 18px;margin-top:40px;text-align:center}
+.mid-cta p{color:var(--dim);font-size:15px}
+.free-note{margin-top:12px;color:var(--muted);font-size:14px;max-width:34em}
+.center .free-note,.mid-cta .free-note{margin-inline:auto}
+
+/* ===== 首屏（原版文字，內容不淡入） ===== */
+.hero{padding:clamp(40px,8vh,88px) 0 clamp(40px,7vh,72px);background:radial-gradient(900px 500px at 85% 20%,var(--gold-soft),transparent 60%),var(--bg)}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(28px,5vw,64px);align-items:center}
+.who-chip{display:inline-flex;align-items:center;gap:12px;padding:6px 18px 6px 6px;border-radius:999px;background:var(--card);border:1px solid var(--line-2);margin-bottom:22px;box-shadow:var(--shadow)}
+.who-chip img{width:44px;height:44px;border-radius:50%;object-fit:cover}
+.who-chip span{font-size:13px;color:var(--dim);line-height:1.45}
+.who-chip b{display:block;font-size:15px;color:var(--text);font-weight:700}
+.hero h1{font-size:clamp(30px,3.5vw,46px);line-height:1.35}
+.hero h1 .hl{background:linear-gradient(transparent 62%,var(--gold-soft) 62%)}
+.hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.proof{display:flex;flex-wrap:wrap;gap:10px 26px;margin-top:30px;color:var(--dim);font-size:15px}
+.proof b{font-family:var(--serif);color:var(--gold-deep);font-size:22px;margin-right:4px}
+
+/* 手機動畫 */
+.phone{position:relative;width:min(100%,320px);margin:0 auto;aspect-ratio:9/16;border-radius:40px;background:#fff;padding:18px 14px;border:1px solid var(--line-2);box-shadow:0 40px 80px -36px rgba(90,64,24,.45),0 0 0 8px #efe6d6}
+.phone::before{content:"";position:absolute;top:10px;left:50%;width:68px;height:6px;margin-left:-34px;border-radius:9px;background:#e6dccb}
+.ph-top{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--muted);padding:8px 6px 10px;border-bottom:1px solid var(--line)}
+.ph-top b{color:var(--text);letter-spacing:.06em}
+.feed{position:relative;height:calc(100% - 44px);overflow:hidden}
+.track{transition:transform 1.4s var(--io)}
+.post{display:grid;grid-template-columns:30px 1fr;gap:10px;padding:14px 6px;border-bottom:1px solid var(--line);font-size:13px;line-height:1.6;border-radius:12px;transition:background .5s,box-shadow .5s}
+.av{width:30px;height:30px;border-radius:50%;background:linear-gradient(135deg,#eadfcc,#d6c4a5)}
+.nm{color:var(--muted);font-size:12px}
+.bar{display:block;height:7px;border-radius:5px;background:#f0e9dd;margin-top:7px}.bar.s{width:60%}
+.post.hit{background:#fff8ea;box-shadow:inset 0 0 0 1.5px var(--gold)}
+.found{display:inline-block;margin-top:6px;padding:1px 9px;border-radius:999px;background:var(--gold);color:#fff;font-size:11px;opacity:0;transform:scale(.8);transition:.4s var(--ease)}
+.post.hit .found{opacity:1;transform:none}
+.reply{grid-column:2;margin-top:8px;padding:10px 12px;border-radius:12px;background:var(--bg-2);min-height:1.6em;opacity:0;transition:opacity .4s}
+.reply.on{opacity:1}
+.reply .who{display:block;color:var(--gold-deep);font-size:11px;font-weight:500;margin-bottom:2px}
+.caret{display:inline-block;width:1px;height:1em;background:var(--gold-deep);vertical-align:-2px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.pop{position:absolute;left:50%;transform:translate(-50%,16px);white-space:nowrap;padding:8px 16px;border-radius:999px;background:var(--text);color:#fff;font-size:13px;opacity:0;transition:.5s var(--ease);box-shadow:0 10px 26px -10px rgba(0,0,0,.5)}
+.pop.on{opacity:1;transform:translate(-50%,0)}
+.pop1{bottom:62px}.pop2{bottom:18px;background:var(--gold)}
+
+/* ===== 適合誰 ===== */
+.pains{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:36px}
+.pain{padding:24px 22px;border-radius:20px;background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow)}
+.pain .n{display:inline-grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--gold-soft);color:var(--gold-deep);font-weight:700;margin-bottom:12px}
+.pain p{color:var(--dim);margin-top:6px;font-size:15px}
+.notfit{margin:22px auto 0;max-width:760px;text-align:center;color:var(--muted);font-size:15px}
+
+/* ===== 髮廊示範 ===== */
+.demo-tag{display:inline-block;padding:3px 12px;border-radius:999px;background:var(--gold);color:#fff;font-size:13px;letter-spacing:.08em;margin-bottom:14px}
+.steps{list-style:none;padding:0;margin:36px 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.steps li{position:relative;padding:26px 24px;border-radius:20px;background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow)}
+.steps .no{display:inline-grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--text);color:#fff;font-weight:700;margin-bottom:12px}
+.steps p{margin-top:10px;color:var(--dim)}
+.steps blockquote{margin:12px 0 0;padding:12px 14px;border-radius:14px;background:var(--bg-2);line-height:1.8}
+.steps .q{font-family:var(--serif);font-weight:500}
+.steps li:not(:last-child)::after{content:"";position:absolute;right:-17px;top:50%;width:12px;height:12px;border-top:2px solid var(--gold);border-right:2px solid var(--gold);transform:translateY(-50%) rotate(45deg);z-index:2}
+.vsbox{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);gap:clamp(18px,3vw,40px);align-items:center;margin-top:28px;padding:clamp(20px,3vw,30px);border-radius:22px;background:var(--card);border:1px solid var(--line)}
+.vsbox h3 s{text-decoration-color:var(--coral);text-decoration-thickness:3px}
+.vsbox>div>p{margin-top:8px;color:var(--dim);font-size:15px}
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.bub{position:relative;padding:14px 16px;border-radius:16px;font-size:14px;line-height:1.7}
+.bub .lb{display:block;font-size:12px;font-weight:700;margin-bottom:6px}
+.bub.bad{background:var(--coral-soft)}.bub.bad .lb{color:var(--coral)}
+.bub.good{background:var(--sage-soft)}.bub.good .lb{color:#4f7a54}
+.bub .stamp{position:absolute;right:10px;top:8px;font-size:20px;font-weight:700}
+.bub.bad .stamp{color:var(--coral)}.bub.good .stamp{color:#4f7a54}
+.shot{margin-top:18px;padding:18px;border:1.5px dashed var(--line-2);border-radius:18px;text-align:center;color:var(--muted);font-size:14px}
+
+/* ===== 關於我（照片縮小） ===== */
+.me-grid{display:grid;grid-template-columns:220px minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.photo{width:100%;height:auto;max-width:220px;aspect-ratio:1;object-fit:cover;border-radius:50%;border:6px solid var(--card);box-shadow:var(--shadow)}
+.nums{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:24px}
+.nums div{padding:16px;border-radius:18px;background:var(--card);border:1px solid var(--line)}
+.nums b{display:block;font-family:var(--serif);font-size:clamp(22px,2.6vw,30px);color:var(--gold-deep);line-height:1.2}
+.nums span{font-size:13.5px;color:var(--dim)}
+
+/* ===== 三個月路線圖 ===== */
+.road{position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:44px}
+.road::before{content:"";position:absolute;left:8%;right:8%;top:28px;height:3px;border-radius:3px;background:var(--line-2)}
+.road::after{content:"";position:absolute;left:8%;top:28px;height:3px;border-radius:3px;width:0;background:var(--gold);transition:width 2s var(--io)}
+.road.in::after{width:84%}
+.month{position:relative;text-align:center}
+.month .m{position:relative;z-index:1;display:inline-grid;place-items:center;min-width:58px;height:58px;padding:0 14px;border-radius:999px;background:var(--card);border:3px solid var(--gold);font-family:var(--serif);font-weight:700;color:var(--gold-deep);font-size:15px}
+.month h3{margin-top:14px}
+.month ul{list-style:none;padding:18px 20px;margin:16px 0 0;text-align:left;border-radius:18px;background:var(--card);border:1px solid var(--line)}
+.month li{padding:6px 0 6px 26px;position:relative;color:var(--dim);font-size:15px}
+.month li::before{content:"";position:absolute;left:0;top:12px;width:16px;height:16px;border-radius:50%;background:var(--sage-soft)}
+.month li::after{content:"";position:absolute;left:5px;top:15px;width:6px;height:9px;border-right:2px solid var(--sage);border-bottom:2px solid var(--sage);transform:rotate(45deg)}
+.month li b{color:var(--text);font-weight:500}
+.terms{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:28px}
+.terms div{padding:16px 18px;border-radius:16px;background:var(--bg-2);font-size:14.5px;color:var(--dim)}
+.terms b{display:block;color:var(--text);font-size:15px;margin-bottom:2px}
+
+/* ===== 價格 ===== */
+.anchor{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px 14px;max-width:780px;margin:28px auto 0;padding:14px 22px;border-radius:999px;background:var(--card);border:1px solid var(--line);font-size:15px;color:var(--dim);text-align:center}
+.anchor b{color:var(--text)}
+.plans{display:grid;grid-template-columns:1fr 1.1fr 1fr;gap:18px;align-items:center;margin-top:44px}
+.plan{position:relative;display:flex;flex-direction:column;padding:30px 26px;border-radius:24px;background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow)}
+.plan.main{background:var(--text);color:#fff;padding-block:42px;border:0;box-shadow:0 40px 70px -34px rgba(43,36,28,.75)}
+.ribbon{position:absolute;top:-15px;left:50%;transform:translateX(-50%);padding:5px 18px;border-radius:999px;background:var(--gold);color:#fff;font-size:13px;font-weight:500;white-space:nowrap}
+.plan h3{font-size:20px}
+.plan .for{color:var(--muted);font-size:14px;margin-top:2px}
+.plan.main .for{color:#cfc4b2}
+.plan .was{margin-top:18px;font-size:14px;color:var(--muted);min-height:1.5em}
+.plan .was s{text-decoration-color:var(--coral)}
+.plan .now{font-family:var(--serif);font-weight:700;font-size:clamp(36px,3.6vw,46px);line-height:1.15}
+.plan .now small{font-family:var(--sans);font-weight:400;font-size:15px;color:var(--muted)}
+.plan.main .now{color:var(--gold)}
+.plan .total{margin-top:6px;font-size:14px;color:var(--muted)}
+.plan.main .total{color:#cfc4b2}
+.save{display:inline-block;margin-top:8px;padding:2px 12px;border-radius:999px;background:var(--coral);color:#fff;font-size:13px;font-weight:500;align-self:flex-start}
+.plan ul{list-style:none;padding:0;margin:20px 0 26px}
+.plan li{padding:8px 0 8px 26px;position:relative;font-size:15px;border-top:1px solid var(--line)}
+.plan.main li{border-color:rgba(255,255,255,.12)}
+.plan li::before{content:"✓";position:absolute;left:0;top:8px;color:var(--sage);font-weight:700}
+.plan.main li::before{color:var(--gold)}
+.plan li.off{color:var(--muted)}.plan li.off::before{content:"—";color:var(--muted)}
+.plan li b{font-weight:700}
+.plan .btn{margin-top:auto}
+.plan.main .btn{background:var(--gold)}
+.custom{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px;margin-top:22px;padding:20px 26px;border-radius:20px;border:1.5px dashed var(--line-2)}
+.custom p{color:var(--dim)}
+
+/* ===== 三條路 ===== */
+.diff{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:40px;align-items:stretch}
+.opt{padding:28px 24px;border-radius:22px;background:var(--card);border:1px solid var(--line)}
+.opt .price{margin-top:10px;font-family:var(--serif);font-size:19px;color:var(--dim)}
+.opt ul{list-style:none;padding:0;margin:16px 0 0}
+.opt li{padding:8px 0 8px 28px;position:relative;border-top:1px dashed var(--line);font-size:15px;color:var(--dim)}
+.opt li::before{position:absolute;left:0;top:8px;font-weight:700}
+.opt li.y::before{content:"✓";color:var(--sage)}
+.opt li.n::before{content:"✕";color:var(--coral)}
+.opt.me{background:var(--text);color:#fff;transform:translateY(-10px);box-shadow:0 30px 60px -30px rgba(43,36,28,.7)}
+.opt.me .price{color:var(--gold)}
+.opt.me li{color:#e9e1d4;border-color:rgba(255,255,255,.14)}
+.opt.me li.y::before{color:var(--gold)}
+.badge{display:inline-block;margin-left:6px;padding:2px 10px;border-radius:999px;background:var(--gold);color:#fff;font-size:12px;font-family:var(--sans);font-weight:500;vertical-align:middle}
+
+/* ===== 回本試算 ===== */
+.calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center;margin-top:40px;padding:clamp(26px,4vw,44px);border-radius:28px;background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow)}
+.field{margin-bottom:26px}
+.field label{display:flex;justify-content:space-between;font-weight:500}
+.field label output{font-family:var(--serif);color:var(--gold-deep);font-size:20px}
+.field input{width:100%;margin-top:10px;accent-color:var(--gold)}
+.plan-pick{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.plan-pick button{font:inherit;cursor:pointer;padding:8px 14px;border-radius:999px;border:1.5px solid var(--line-2);background:transparent;color:var(--text);font-size:14px}
+.plan-pick button.on{background:var(--text);color:#fff;border-color:var(--text)}
+.result{text-align:center}
+.result .big{font-family:var(--serif);font-weight:700;font-size:clamp(64px,9vw,104px);line-height:1;color:var(--gold-deep)}
+.result .big small{font-size:.3em;color:var(--text)}
+.result p{color:var(--dim);margin-top:10px}
+.people{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-top:18px;min-height:30px}
+.people i{width:24px;height:24px;border-radius:50%;background:var(--gold);opacity:0;transform:scale(.4);transition:.35s var(--ease)}
+.people i.on{opacity:1;transform:none}
+.fine{margin-top:14px;font-size:12.5px;color:var(--muted)}
+
+/* FAQ / CTA */
+.faq{max-width:800px;margin:32px auto 0}
+.faq details{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 22px;margin-bottom:12px}
+.faq summary{cursor:pointer;font-family:var(--serif);font-weight:500;font-size:17px;list-style:none;display:flex;justify-content:space-between;gap:16px}
+.faq summary::after{content:"+";color:var(--gold-deep);font-size:20px;line-height:1}
+.faq details[open] summary::after{content:"−"}
+.faq p{margin-top:10px;color:var(--dim)}
+.cta{text-align:center;background:var(--text);color:#fff}
+.cta .lead{color:#d8cfc1;margin-inline:auto}
+.cta .btn{margin-top:28px;background:var(--gold)}
+.cta .free-note{color:#b9ae9c}
+
+/* 頂部列、文章、頁尾 */
+.top{display:flex;justify-content:space-between;align-items:center;padding:14px var(--gutter);border-bottom:1px solid var(--line);background:var(--bg)}
+.top a{text-decoration:none}
+.top .home{font-weight:700;letter-spacing:.08em}
+.top .line{font-size:14px;padding:8px 16px;border-radius:999px;border:1.5px solid var(--line-2)}
+.arts{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:32px}
+.arts a{display:block;padding:18px 20px;border-radius:16px;background:var(--card);border:1px solid var(--line);text-decoration:none;transition:transform .3s var(--ease)}
+.arts a:hover{transform:translateY(-2px)}
+.arts b{display:block;font-family:var(--serif)}
+.arts span{font-size:14px;color:var(--dim)}
+.arts-all{text-align:center;margin-top:20px}
+.arts-all a{color:var(--gold-deep)}
+.foot{padding:40px var(--gutter);text-align:center;color:var(--muted);font-size:14px;border-top:1px solid var(--line)}
+.foot nav{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 22px;margin-bottom:10px}
+.foot a{color:var(--dim)}
+@media (max-width:900px){.arts{grid-template-columns:1fr}}
+
+/* 手機底部固定按鈕 */
+.dock{display:none}
+
+@media (max-width:900px){
+  .hero-grid,.calc,.vsbox{grid-template-columns:1fr}
+  .phone{width:min(78%,250px)}
+  .pains{grid-template-columns:1fr 1fr}
+  .steps,.road,.diff,.plans,.terms{grid-template-columns:1fr}
+  .steps li:not(:last-child)::after{right:auto;left:50%;top:auto;bottom:-18px;transform:translateX(-50%) rotate(135deg)}
+  .road::before,.road::after{display:none}
+  .opt.me{transform:none}
+  .vs{grid-template-columns:1fr}
+  .me-grid{grid-template-columns:1fr;text-align:center}
+  .photo{max-width:96px;border-width:4px;margin:0 auto}
+  .nums{grid-template-columns:1fr 1fr}
+  .dock{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:60;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(250,246,239,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:1px solid var(--line)}
+  .dock a{flex:1;min-height:46px;padding:10px 12px;font-size:15px}
+  body{padding-bottom:72px}
+}
+@media (max-width:560px){.pains{grid-template-columns:1fr}.proof{gap:6px 18px;font-size:14px}.proof b{font-size:19px}}
+@media (prefers-reduced-motion:reduce){
+  .rv{opacity:1;transform:none;transition:none}
+  .road::after{transition:none;width:84%}
+  .caret{animation:none}
+}
+</style>
 </head>
-<body class="th">
-<a class="skip" href="#main">跳到主要內容</a>
-<div class="grain" aria-hidden="true"></div>
+<body>
+<a class="skip" href="#pricing" style="position:absolute;left:-999px">跳到方案價格</a>
+<header class="top"><a class="home" href="../">Jasmine Tsai</a><a class="line" href="https://line.me/R/oaMessage/%40793hhvkh/?%E6%88%91%E6%83%B3%E4%BA%86%E8%A7%A3%E8%84%86%E6%B5%B7%E5%B7%A1%E6%96%B9%E6%A1%88" target="_blank" rel="noopener">LINE 聊聊</a></header>
+<main>
 
-<header class="nav th-nav">
-  <a class="nav-mark" href="../" aria-label="回到 Jasmine Tsai 首頁">Jasmine&nbsp;Tsai</a>
-  <nav aria-label="本頁選單">
-    <ul class="nav-links">
-      <li><a href="#service">服務內容</a></li>
-      <li><a href="#pricing">方案價格</a></li>
-      <li><a href="#why">為什麼找我</a></li>
-      <li><a href="#faq">常見問題</a></li>
-    </ul>
-  </nav>
-  <a class="nav-cta" href="https://line.me/R/oaMessage/%40793hhvkh/?%E6%88%91%E6%83%B3%E4%BA%86%E8%A7%A3%E8%84%86%E6%B5%B7%E5%B7%A1%E6%96%B9%E6%A1%88" target="_blank" rel="noopener">LINE 聊聊</a>
-</header>
-
-<main id="main">
-
-  <section class="th-hero">
-    <p class="th-eyebrow">Threads 脆海巡代操服務</p>
-    <h1>Threads 脆海巡代操，<br>讓正在找服務的人認識你</h1>
-    <p class="th-lede">你的潛在客戶，可能正在 Threads 上找推薦、問服務。</p>
-    <p class="th-lede">我會先了解你的服務、地區與想接觸的客群，用自己的機器人協助搜尋相關貼文，再親自篩選、調整留言與回覆。讓你省下反覆找文的時間，也讓每次互動有人把關。</p>
-    <div class="th-actions">
-      <a class="th-btn" href="https://line.me/R/oaMessage/%40793hhvkh/?%E6%88%91%E6%83%B3%E4%BA%86%E8%A7%A3%E8%84%86%E6%B5%B7%E5%B7%A1%E6%96%B9%E6%A1%88" target="_blank" rel="noopener">加 LINE 聊聊</a>
-      <a class="th-link" href="#pricing">看方案價格 <span aria-hidden="true">↓</span></a>
-    </div>
-  </section>
-
-  <section class="th-section th-split">
+<!-- 1. 首屏（原版文字＋名字＋免費找 3 篇） -->
+<section class="hero">
+  <div class="wrap hero-grid">
     <div>
-      <h2>這個服務適合什麼樣的人？</h2>
-    </div>
-    <ul class="th-list">
-      <li>有在經營 Threads，想讓粉絲以外的人看見你</li>
-      <li>正在發展自己的事業，想讓更多潛在客戶認識你</li>
-      <li>知道留言互動有用，但沒有時間每天找貼文、想留言</li>
-    </ul>
-  </section>
-
-  <section class="th-section th-band" id="why-threads">
-    <h2>為什麼現在要經營 Threads？</h2>
-    <div class="th-facts">
-      <div>
-        <p class="th-fact-num">5 億</p>
-        <p>全球月活躍用戶</p>
-        <small>Meta 公布，<a href="https://www.thestar.com.my/tech/tech-news/2026/06/16/meta039s-threads-reaches-500-million-monthly-users-rolls-out-new-features" target="_blank" rel="noopener">Reuters 2026 年 6 月報導</a></small>
+      <div class="who-chip"><img src="../assets/img/portrait-threads.jpg" alt="Jasmine 的個人照" width="44" height="44"><span><b>嗨，我是 Jasmine 佳穎</b>Threads 脆海巡代操・7 年社群行銷</span></div>
+      <h1>Threads 脆海巡代操，<br>讓<span class="hl">正在找服務的人</span>認識你</h1>
+      <p class="lead">你的潛在客戶，可能正在 Threads 上找推薦、問服務。我會先了解你的服務、地區與想接觸的客群，用工具協助找文，再親自篩選、調整留言。</p>
+      <div class="hero-cta">
+        <a class="btn gold js-free" href="https://line.me/R/ti/p/@793hhvkh" target="_blank" rel="noopener">免費幫我找 3 篇</a>
+        <a class="btn ghost" href="#pricing">看方案價格 ↓</a>
       </div>
-      <div>
-        <p class="th-fact-num">21.08%</p>
-        <p>全球流量來自台灣，世界第一</p>
-        <small>QSearch 2026 年統計，<a href="https://tw.news.yahoo.com/%E5%85%A8%E7%90%83%E7%AC%AC-%E5%8F%B0%E7%81%A3-threads-%E7%94%A8%E6%88%B6%E4%BD%94%E5%85%A8%E7%90%83-21-104621878.html" target="_blank" rel="noopener">媒體引用</a></small>
-      </div>
+      <p class="free-note">加 LINE 傳你的「行業＋地區」，我幫你找 3 篇潛在客人正在問的 Threads 貼文。看完覺得不適合，不用回我也沒關係。</p>
+      <div class="proof"><span><b>7 年+</b>社群行銷</span><span><b>457 萬</b>我的 Threads 3 個月瀏覽</span><span><b>8 萬+</b>品牌 IG 不投廣告成長</span></div>
     </div>
-    <ul class="th-reasons th-reasons-cards">
-      <li><strong>你的客人已經在這裡聊天</strong><span>大家會在 Threads 問推薦、分享使用心得、討論正在煩惱的事。</span></li>
-      <li><strong>不用先拍影片也能開始</strong><span>一篇文字、一則留言就能參與話題，比起拍片更容易持續。</span></li>
-      <li><strong>不是粉絲也有機會看到你</strong><span>帳號還小也能被新的人看見，內容和互動都是認識你的入口。</span></li>
-    </ul>
-  </section>
-
-  <section class="th-section" id="why-patrol">
-    <h2>海巡的重要性</h2>
-    <div class="th-compare">
-      <div class="th-compare-off">
-        <p class="th-compare-label">只發文</p>
-        <p class="th-compare-text">等別人滑到你</p>
-      </div>
-      <div class="th-compare-on">
-        <p class="th-compare-label">加上海巡</p>
-        <p class="th-compare-text">主動走到大家正在討論的地方</p>
-      </div>
-    </div>
-    <ul class="th-reasons">
-      <li><strong>找到正在需要的人</strong><span>對方正在問、正在煩惱，你的回應就是最自然的介紹。</span></li>
-      <li><strong>趁話題還熱時出現</strong><span>貼文正在累積互動時留言，比較有機會被更多人看到。</span></li>
-      <li><strong>把注意力帶回你的帳號</strong><span>留言讓人對你好奇，再點進帳號認識你和你的服務。</span></li>
-    </ul>
-    <h3 class="th-subhead">留對地方、說對話，留言可以長這樣</h3>
-    <p class="th-examples-head">不同產業的留言示意（虛構範例）</p>
-    <div class="th-replies">
-      <figure class="th-reply">
-        <figcaption>餐飲店</figcaption>
-        <p class="th-reply-topic">貼文主題：週末想找適合慢慢吃的早午餐</p>
-        <blockquote>歡迎來我們家吃，週末沒有限時，可以慢慢坐。我們的法式吐司是早上現烤的，很多客人都會配一杯咖啡，跟朋友聊一整個下午。</blockquote>
-      </figure>
-      <figure class="th-reply">
-        <figcaption>身心靈工作者</figcaption>
-        <p class="th-reply-topic">貼文主題：最近很累，什麼都不想做</p>
-        <blockquote>我的個案也常這樣說，明明睡滿八小時還是好累。有人一坐下來就哭了，他說好久沒有人問他今天過得好不好。</blockquote>
-      </figure>
-      <figure class="th-reply">
-        <figcaption>髮型工作室</figcaption>
-        <p class="th-reply-topic">貼文主題：第一次染髮，好怕染壞</p>
-        <blockquote>第一次染不用怕啦，也不用一開始就挑戰照片那個色。我們店裡新客都會先挑一小撮試色，看過喜歡再整顆染。</blockquote>
-      </figure>
-      <figure class="th-reply">
-        <figcaption>手作甜點品牌</figcaption>
-        <p class="th-reply-topic">貼文主題：送長輩的伴手禮該買什麼</p>
-        <blockquote>我阿嬤一直嫌外面的鳳梨酥太甜，我們才開始做少糖款。後來發現最常來買的都是要送爸媽的人，送這個應該不會被念太甜。</blockquote>
-      </figure>
-    </div>
-    <p class="th-note">每則留言都照同一個原則寫：先接住對方的情境，分享一個實際的觀點，再留下繼續聊的空間，不硬推銷。開始前我會先訪問你，了解你的特色和想要的風格，留言方向也會先給你確認，讀起來才會像你本人。</p>
-  </section>
-
-  <section class="th-section" id="service">
-    <h2>脆海巡，不只是幫你留言</h2>
-    <p class="th-intro">留言之前的定位和找文，留言之後的流量追蹤，這 6 件事我都會一起做。</p>
-    <div class="th-caps">
-      <article>
-        <h3>品牌定位</h3>
-        <p>開始前先釐清你是誰、想接觸誰、要怎麼被記住。三個月方案附贈。</p>
-      </article>
-      <article>
-        <h3>關鍵字監測</h3>
-        <p>建立你的專屬關鍵字庫，分成品牌詞、痛點詞、需求詞、產業詞四類，每月依成效更新。</p>
-      </article>
-      <article>
-        <h3>爆文預測</h3>
-        <p>用工具找出剛發布、有爆文潛力的貼文，優先安排留言。</p>
-      </article>
-      <article>
-        <h3>專屬留言風格</h3>
-        <p>依你的品牌特色設定語氣，工具輔助產生初稿，人工確認後才發出。</p>
-      </article>
-      <article>
-        <h3>海巡留言</h3>
-        <p>每月依方案固定留言。不是每篇熱門文都留，只挑跟你有關、對方真的需要的貼文。</p>
-      </article>
-      <article>
-        <h3>流量追蹤</h3>
-        <p>服務連結加上 UTM 或短網址，追蹤點擊和流量，每月報告一起檢視。</p>
-      </article>
-    </div>
-    <div class="th-two th-detail">
-      <div class="th-panel">
-        <h3>四類關鍵字</h3>
-        <ul class="th-checks">
-          <li><b>品牌詞</b>：品牌名、產品名、常見錯字</li>
-          <li><b>痛點詞</b>：太貴、難用、不知道怎麼選</li>
-          <li><b>需求詞</b>：推薦、比較、哪裡買、找廠商</li>
-          <li><b>產業詞</b>：你的產業和服務相關的熱門話題</li>
-        </ul>
-      </div>
-      <div class="th-panel">
-        <h3>哪些貼文值得留言</h3>
-        <ul class="th-checks">
-          <li>跟你的專業或客群有關</li>
-          <li>對方提出明確的問題或需求</li>
-          <li>你的留言能補充原文沒提到的資訊</li>
-        </ul>
-        <ul class="th-plain">
-          <li>醫療、法律、政治和爭議話題不參與</li>
-        </ul>
-      </div>
-    </div>
-    <p class="th-exclude">不包含：撰寫全新的貼文、腳本或廣告文案，以及私訊客戶、處理訂單。</p>
-  </section>
-
-  <section class="th-section th-band" id="process">
-    <h2>合作流程</h2>
-    <ol class="th-steps">
-      <li><strong>定位與經營診斷</strong><span>了解你的帳號現況、目標受眾和一句話定位。</span></li>
-      <li><strong>設定方向</strong><span>訪問你的品牌特色，確認海巡關鍵字和想接觸的帳號，留言風格先給你確認。</span></li>
-      <li><strong>開始海巡</strong><span>追蹤值得留言的貼文，人工確認後發出。</span></li>
-      <li><strong>每月檢視</strong><span>看報告，調整關鍵字和留言方向。</span></li>
-    </ol>
-  </section>
-
-  <section class="th-section" id="pricing">
-    <h2>方案價格</h2>
-    <p class="th-intro">服務以三個月為單位，海巡需要時間累積，也需要根據數據調整。</p>
-
-    <article class="th-feature">
-      <div class="th-feature-price">
-        <p class="th-tag">主力方案（推薦）</p>
-        <h3>三個月脆海巡</h3>
-        <p class="th-big">平均每月 <b>NT$15,000</b></p>
-        <p class="th-total">三個月總價 NT$45,000</p>
-        <div class="th-saving">
-          <p>總價值 <s>NT$66,800</s></p>
-          <p class="th-now">現在 NT$45,000，現省 NT$21,800</p>
+    <div class="phone" aria-label="動畫示意：在 Threads 找到求推薦貼文並留言">
+      <div class="ph-top"><b>Threads</b><span>為你推薦</span></div>
+      <div class="feed">
+        <div class="track" id="track">
+          <div class="post"><i class="av"></i><div><span class="nm">user_coffee</span><span class="bar"></span><span class="bar s"></span></div></div>
+          <div class="post"><i class="av"></i><div><span class="nm">daily.mia</span><span class="bar"></span><span class="bar s"></span></div></div>
+          <div class="post" id="target"><i class="av"></i><div><span class="nm">yuchen_0712</span><div>第一次染髮，好怕染出來跟照片差很多😭 台北有推薦的設計師嗎？</div><span class="found">✓ 找到需求</span></div>
+            <div class="reply" id="reply"><span class="who">你的帳號</span><span id="typed"></span><i class="caret"></i></div>
+          </div>
+          <div class="post"><i class="av"></i><div><span class="nm">kai.run</span><span class="bar"></span><span class="bar s"></span></div></div>
+          <div class="post"><i class="av"></i><div><span class="nm">bookish_y</span><span class="bar"></span><span class="bar s"></span></div></div>
         </div>
-        <a class="th-btn" href="https://line.me/R/oaMessage/%40793hhvkh/?%E6%88%91%E6%83%B3%E4%BA%86%E8%A7%A3%E8%84%86%E6%B5%B7%E5%B7%A1%E6%96%B9%E6%A1%88" target="_blank" rel="noopener">加 LINE 詢問方案</a>
+        <div class="pop pop1" id="pop1">💬 對方回覆了你</div>
+        <div class="pop pop2" id="pop2">👀 點進你的帳號看看</div>
       </div>
-      <div class="th-feature-detail">
-        <h4>每月服務內容</h4>
-        <ul class="th-checks">
-          <li>80 則海巡留言（三個月共 240 則）</li>
-          <li>關鍵字監測與爆文預測</li>
-          <li>專屬留言風格，人工確認後才發出</li>
-          <li>服務連結點擊追蹤與每月成效報告</li>
-        </ul>
-        <h4>三個月方案加值（價值 NT$21,800）</h4>
-        <ul class="th-values">
-          <li><span>定位與經營診斷</span><em>價值 NT$6,800</em></li>
-          <li><span>每月內容加成<small>每月 2 支 <a href="../ai-video/">AI 剪輯影片</a>，或 5 則 Threads 貼文（從你既有的內容改寫）</small></span><em>價值 NT$15,000</em></li>
-        </ul>
-      </div>
-    </article>
+    </div>
+  </div>
+</section>
 
-    <h3 class="th-subhead">三個方案比較</h3>
-    <div class="th-plans">
-      <article class="th-plan">
-        <h4>輕量方案</h4>
-        <p class="th-count">每月 60 則</p>
-        <p class="th-incl">含定位診斷</p>
-        <p class="th-value">總價值 <s>NT$42,800</s></p>
-        <p class="th-price">三個月總價 NT$36,000<small>（NT$12,000／月）</small></p>
-        <p class="th-save">現省 NT$6,800</p>
-      </article>
-      <article class="th-plan is-main">
-        <h4>主力方案（推薦）</h4>
-        <p class="th-count">每月 80 則</p>
-        <p class="th-incl">含定位診斷＋每月內容加成</p>
-        <p class="th-value">總價值 <s>NT$66,800</s></p>
-        <p class="th-price">三個月總價 NT$45,000<small>（NT$15,000／月）</small></p>
-        <p class="th-save">現省 NT$21,800</p>
-      </article>
-      <article class="th-plan">
-        <h4>加量方案</h4>
-        <p class="th-count">每月 100 則</p>
-        <p class="th-incl">含定位診斷＋每月內容加成</p>
-        <p class="th-value">總價值 <s>NT$75,800</s></p>
-        <p class="th-price">三個月總價 NT$54,000<small>（NT$18,000／月）</small></p>
-        <p class="th-save">現省 NT$21,800</p>
-      </article>
+<!-- 2. 適合誰 -->
+<section class="sec">
+  <div class="wrap">
+    <div class="center rv"><span class="kicker">適合誰</span><h2>有這幾種情況，適合交給我</h2></div>
+    <div class="pains stg">
+      <div class="pain rv"><span class="n">1</span><h3>想讓粉絲以外的人看見你</h3><p>有在經營 Threads，但看的人來來去去都是熟面孔。</p></div>
+      <div class="pain rv"><span class="n">2</span><h3>知道要互動，但沒時間</h3><p>每天找貼文、想留言，忙起來就斷掉了。</p></div>
+      <div class="pain rv"><span class="n">3</span><h3>有人看，沒人來問</h3><p>想讓正在找服務的人，第一個想到你。</p></div>
+      <div class="pain rv"><span class="n">4</span><h3>還沒認真經營 Threads</h3><p>但聽說你的客人都在上面問推薦。</p></div>
     </div>
+    <p class="notfit rv">比較不適合：想要一個月內爆紅、保證業績，或是醫療、法律、政治與爭議性產業。</p>
+  </div>
+</section>
 
-    <h3 class="th-subhead">加購服務</h3>
-    <p class="th-intro">三個方案都可以加購，每項 NT$3,000／月，跟著方案三個月一起計算。</p>
-    <div class="th-two th-addons">
-      <article class="th-panel">
-        <h4>負評提醒</h4>
-        <p class="th-addon-price">NT$3,000／月</p>
-        <p>海巡時一併留意品牌名和產品的負面討論，發現就通知你，由你決定怎麼處理。我不會代替你公開回應。</p>
-      </article>
-      <article class="th-panel">
-        <h4>受眾問題清單</h4>
-        <p class="th-addon-price">NT$3,000／月</p>
-        <p>每月整理海巡時重複看到的受眾問題和常用說法，你可以拿去寫貼文、FAQ 或 SEO 文章。</p>
-      </article>
+<!-- 3. 髮廊情境示範＋洗留言對比 -->
+<section class="sec alt">
+  <div class="wrap">
+    <span class="demo-tag rv">髮廊情境示範</span>
+    <h2 class="rv">看到一篇求推薦文，海巡會怎麼做？</h2>
+    <ol class="steps stg">
+      <li class="rv"><span class="no">1</span><h3>找到這篇貼文</h3><blockquote class="q">第一次染髮，好怕染出來跟照片差很多。</blockquote><p>用「第一次染髮」「染壞」這類需求詞找到。</p></li>
+      <li class="rv"><span class="no">2</span><h3>判斷值不值得回</h3><p>對方還沒決定去哪家店，正在擔心結果。這是設計師每天都在處理的問題，一則有用的留言就能被記住。</p></li>
+      <li class="rv"><span class="no">3</span><h3>用你的語氣留言</h3><blockquote>第一次染，可以帶兩三張你喜歡的照片，也帶一張你最怕染成的顏色。設計師會比較好跟你確認，你在意的是太黃、太紅，還是整體太亮。</blockquote></li>
+    </ol>
+    <div class="vsbox rv">
+      <div><h3><s>海巡就是洗留言？</s></h3><p>洗留言只會說「歡迎找我們」。海巡是先接住對方的問題，再補上有用的資訊。</p></div>
+      <div class="vs">
+        <div class="bub bad"><span class="stamp">✕</span><span class="lb">洗留言</span>推推～歡迎來我們店看看喔！私訊有優惠😍</div>
+        <div class="bub good"><span class="stamp">✓</span><span class="lb">海巡留言</span>第一次染可以帶兩三張喜歡的照片，也帶一張最怕染成的顏色，設計師比較好跟你確認。</div>
+      </div>
     </div>
-  </section>
+    <div class="mid-cta rv"><p>想看看你的行業，現在有誰在問？</p><a class="btn gold js-free" href="https://line.me/R/ti/p/@793hhvkh" target="_blank" rel="noopener">免費幫我找 3 篇</a></div>
+  </div>
+</section>
 
-  <section class="th-section" id="why">
-    <div class="th-me">
-      <img src="../assets/img/portrait-threads.jpg" width="800" height="800" alt="Jasmine 微笑看向鏡頭的個人照，米色背景" loading="lazy">
-      <div>
-        <p class="th-me-name">Hi，我是 Jasmine 佳穎</p>
-        <h2 class="th-quote"><span>「讓對的人看見你，</span><span>是我最擅長的事」</span></h2>
-      </div>
-      <div class="th-me-body">
-        <p class="th-intro">找出受眾在意什麼，再把他們帶進你的帳號。這幾年的社群工作，我每天都在做這件事。</p>
-        <ul class="th-exp" aria-label="過去經歷">
-          <li>7 年以上社群行銷經驗</li>
-          <li>4 年科技業產品行銷、產品經理</li>
-          <li>帶過 35 位以上實習夥伴經營社群</li>
-        </ul>
-      </div>
-    </div>
-    <div class="th-cases">
-      <article>
-        <p class="th-stat">457 萬</p>
-        <h3>Threads 3 個月瀏覽</h3>
-        <p>個人帳號靠選題和標題觸及非粉絲，爆文單篇 8.2 萬瀏覽。</p>
-      </article>
-      <article>
-        <p class="th-stat">超過 8 萬</p>
-        <h3>品牌 IG 兩年粉絲成長</h3>
-        <p>帶領團隊經營 4 個帳號，不投廣告，累積 294 萬貼文瀏覽。</p>
-      </article>
-      <article>
-        <p class="th-stat">7.8 萬</p>
-        <h3>8 個月新增會員</h3>
-        <p>從 0 開拓學生市場，用 IG、LINE 社群、FB、SEO 和電子報帶進會員。</p>
-      </article>
-      <article>
-        <p class="th-stat">8,769</p>
-        <h3>從 0 建立 IG 品牌，一年粉絲</h3>
-        <p>上市公司品牌帳號，不投廣告，觸及 76 萬，平均互動率 15% 以上。</p>
-      </article>
-      <article>
-        <p class="th-stat">25.6 萬</p>
-        <h3>校園 KOL 合作觸及</h3>
-        <p>4 檔合作貼文，把合作帳號的受眾帶回品牌，新增 721 位粉絲。</p>
-      </article>
-      <article>
-        <p class="th-stat">3,300 次</p>
-        <h3>KOL 測驗推廣施測</h3>
-        <p>和 5 位 IG KOL 合作，帶動近 20 位一起分享，瀏覽量達 13,000 次。</p>
-      </article>
-    </div>
-    <div class="th-data">
-      <h3>用數據決定下一步</h3>
-      <p>擅長 GA、Search Console、UTM 和自建追蹤表，操作過 Facebook、Google、Dcard 廣告，也持有 Google 廣告與 Analytics 認證。每月報告會告訴你哪些留言有效、下個月要怎麼調整。</p>
-    </div>
-  </section>
-
-  <section class="th-section" id="articles">
-    <h2>海巡筆記：寫給店家的文章</h2>
-    <p class="th-intro">海巡怎麼找文、什麼時候留言、要花多少錢，我把實際的做法整理成文章。合作前可以先看看，心裡會比較有底。</p>
-    <div class="th-articles">
-      <div class="th-article-group">
-        <h3>認識海巡</h3>
-        <a class="th-article" href="https://jas-soul.com/2026/11/04/threads-patrol-guide/" target="_blank" rel="noopener">
-          <h4>Threads 海巡是什麼？</h4>
-          <p>適合誰、怎麼做，以及怎麼看成效。</p>
-          <span>閱讀 <i aria-hidden="true">↗</i></span>
-        </a>
-        <a class="th-article" href="https://jas-soul.com/2026/11/05/threads-find-customers/" target="_blank" rel="noopener">
-          <h4>Threads 怎麼找客戶？</h4>
-          <p>從求推薦貼文，找到正在找服務的人。</p>
-          <span>閱讀 <i aria-hidden="true">↗</i></span>
-        </a>
-        <a class="th-article" href="https://jas-soul.com/2026/11/05/threads-patrol-keywords/" target="_blank" rel="noopener">
-          <h4>海巡關鍵字怎麼找？</h4>
-          <p>用服務、地區與需求情境，建立找客清單。</p>
-          <span>閱讀 <i aria-hidden="true">↗</i></span>
-        </a>
-        <a class="th-article" href="https://jas-soul.com/2026/11/05/threads-patrol-comment-timing/" target="_blank" rel="noopener">
-          <h4>海巡什麼時候留言？</h4>
-          <p>熱門貼文和求推薦文，怎麼判斷留言時機。</p>
-          <span>閱讀 <i aria-hidden="true">↗</i></span>
-        </a>
-      </div>
-      <div class="th-article-group">
-        <h3>店家在考慮的事</h3>
-        <a class="th-article" href="https://jas-soul.com/2026/11/04/threads-patrol-cost/" target="_blank" rel="noopener">
-          <h4>海巡代操費用怎麼看？</h4>
-          <p>費用包含哪些工作，跟全包代操差在哪。</p>
-          <span>閱讀 <i aria-hidden="true">↗</i></span>
-        </a>
-        <a class="th-article" href="https://jas-soul.com/2026/11/05/threads-patrol-diy-or-agency/" target="_blank" rel="noopener">
-          <h4>海巡自己做還是找代操？</h4>
-          <p>從時間、分工與費用，判斷適合的方式。</p>
-          <span>閱讀 <i aria-hidden="true">↗</i></span>
-        </a>
-        <a class="th-article" href="https://jas-soul.com/2026/11/05/threads-views-no-inquiries/" target="_blank" rel="noopener">
-          <h4>有曝光卻沒詢問？</h4>
-          <p>從貼文到預約，檢查這五個環節。</p>
-          <span>閱讀 <i aria-hidden="true">↗</i></span>
-        </a>
-      </div>
-      <div class="th-article-group">
-        <h3>產業實例：髮廊</h3>
-        <a class="th-article" href="https://jas-soul.com/2026/11/05/hair-salon-threads-local-marketing/" target="_blank" rel="noopener">
-          <h4>髮廊怎麼找在地客戶？</h4>
-          <p>剪髮、自然捲、染燙的海巡關鍵字與留言範例。</p>
-          <span>閱讀 <i aria-hidden="true">↗</i></span>
-        </a>
-        <a class="th-article" href="https://jas-soul.com/2026/11/12/hair-salon-threads-management/" target="_blank" rel="noopener">
-          <h4>髮廊 Threads 代操怎麼做？</h4>
-          <p>從店家訪談、關鍵字海巡，到設計師發文與審稿。</p>
-          <span>閱讀 <i aria-hidden="true">↗</i></span>
-        </a>
-      </div>
-    </div>
-    <p class="th-articles-all"><a class="th-link" href="https://jas-soul.com/category/threads-patrol/" target="_blank" rel="noopener">看全部海巡文章 →</a></p>
-  </section>
-
-  <section class="th-section th-split" id="faq">
+<!-- 4. 關於我（照片縮小） -->
+<section class="sec">
+  <div class="wrap me-grid">
+    <img class="photo rv" src="../assets/img/portrait-threads.jpg" alt="Jasmine 的個人照" width="800" height="800" loading="lazy">
     <div>
-      <h2>常見問題</h2>
+      <span class="kicker rv">關於我</span>
+      <h2 class="rv">我是 Jasmine，<br>幫你被正在找服務的人看見</h2>
+      <p class="lead rv">7 年社群行銷、4 年科技業產品行銷與產品經理。找出受眾在意什麼，再把他們帶進你的帳號，是我每天在做的事。</p>
+      <div class="nums stg">
+        <div class="rv"><b>457 萬</b><span>我的 Threads 3 個月瀏覽</span></div>
+        <div class="rv"><b>8.2 萬</b><span>單篇最高瀏覽</span></div>
+        <div class="rv"><b>8 萬+</b><span>品牌 IG 兩年粉絲成長，不投廣告</span></div>
+        <div class="rv"><b>294 萬</b><span>帶團隊經營品牌的貼文瀏覽</span></div>
+      </div>
     </div>
-    <div class="th-faq">
-      <details>
-        <summary>你會幫我寫貼文嗎？</summary>
-        <p>海巡服務不撰寫全新的貼文。每月內容加成只會改編你現有的內容，發布前由你確認。</p>
-      </details>
-      <details>
-        <summary>每月內容加成怎麼選？</summary>
-        <p>每月可選 2 支 <a href="../ai-video/">AI 剪輯影片</a>（由你提供素材），或 5 則 Threads 貼文（從你既有的內容改寫）。當月沒有使用不累積到下個月。</p>
-      </details>
-      <details>
-        <summary>海巡和洗留言有什麼不同？</summary>
-        <p>洗留言是到處留「支持」「歡迎找我們」這類沒有內容的回覆，看起來像在刷存在感。海巡只挑跟你有關的貼文，針對原文補充經驗或解法，讓人因為你的留言有幫助而點進你的帳號。</p>
-      </details>
-      <details>
-        <summary>留言是機器人自動發的嗎？</summary>
-        <p>不是。工具負責找貼文和產生初稿，每則留言都會人工確認後才發出。</p>
-      </details>
-      <details>
-        <summary>你怎麼用我的帳號留言？</summary>
-        <p>合作開始前，會由帳號本人授權並提供帳號，留言都以你的帳號發出。合作結束後，建議可以更改密碼。</p>
-      </details>
-      <details>
-        <summary>海巡能帶來什麼效果？</summary>
-        <p>海巡會增加你的帳號在相關話題中的曝光，讓更多潛在客戶看見你。適合的時候，也會自然帶到你的服務或連結，讓有興趣的人進一步認識你。</p>
-        <p>成效也可以用數據追蹤：帶連結的留言會加上 UTM 或短網址，讓你看到留言帶來多少點擊和流量，每月報告也會一起檢視。</p>
-      </details>
-      <details>
-        <summary>可以只買一個月嗎？</summary>
-        <p>目前只提供三個月方案。前期要先完成定位、關鍵字和語氣設定，也需要時間累積數據。</p>
-      </details>
-      <details>
-        <summary>付款方式是什麼？</summary>
-        <p>可選擇一次付清，或分兩期：開始前付 50%，第二個月開始前付 50%。</p>
-      </details>
+  </div>
+</section>
+
+<!-- 5. 三個月路線圖 -->
+<section class="sec alt">
+  <div class="wrap">
+    <div class="center rv"><span class="kicker">合作內容</span><h2>合作三個月，你會拿到這些</h2><p class="lead">訪談完就開始留言，第 1 個月的則數就會做滿。每個月都有東西交到你手上。</p></div>
+    <div class="road" id="road">
+      <div class="month rv"><span class="m">第 1 個月</span><h3>訪談完，馬上開始</h3><ul><li><b>定位與經營診斷</b>，一句話說清楚你是誰</li><li><b>專屬關鍵字庫</b>：你的客人會用哪些字找你</li><li><b>留言語氣</b>先給你確認</li><li>開始海巡，<b>當月則數做滿</b></li></ul></div>
+      <div class="month rv"><span class="m">第 2 個月</span><h3>照數據調整</h3><ul><li>看<b>第一份月報</b>：哪類貼文回應最好</li><li><b>熱門話題提醒</b>：趁話題熱先出現</li><li>關鍵字和留言方向跟著調整</li></ul></div>
+      <div class="month rv"><span class="m">第 3 個月</span><h3>越做越準</h3><ul><li>留言更貼近你的客人在意的事</li><li><b>受眾問題清單</b>（主力、全方位）</li><li>帶走一張「客人都在哪裡問」的地圖</li></ul></div>
     </div>
-  </section>
-
-  <section class="th-cta">
-    <h2>開始之前，先聊聊</h2>
-    <p>告訴我你的帳號和想接觸的受眾，我們一起看看海巡適不適合你。</p>
-    <a class="th-btn" href="https://line.me/R/oaMessage/%40793hhvkh/?%E6%88%91%E6%83%B3%E4%BA%86%E8%A7%A3%E8%84%86%E6%B5%B7%E5%B7%A1%E6%96%B9%E6%A1%88" target="_blank" rel="noopener">加 LINE 聊聊：@793hhvkh</a>
-  </section>
-
-  <section class="th-section th-more">
-    <h2>也想了解其他服務？</h2>
-    <div class="th-two">
-      <a class="th-panel th-more-link" href="../ai-video/">
-        <h3>短影音剪輯外包</h3>
-        <p>穩定、快速、CP 值高，有素材剪輯也有不露臉動畫。</p>
-        <span>看作品與價格 <i aria-hidden="true">→</i></span>
-      </a>
-      <a class="th-panel th-more-link" href="https://selfmedia.jas-soul.com/" target="_blank" rel="noopener">
-        <h3>一對一自媒體陪跑</h3>
-        <p>三個月陪你從定位走到開始被付費。</p>
-        <span>了解陪跑方案 <i aria-hidden="true">→</i></span>
-      </a>
+    <div class="terms stg">
+      <div class="rv"><b>受眾問題清單</b>整理客人在 Threads 最常問的問題，你可以直接拿去寫貼文、拍影片。</div>
+      <div class="rv"><b>負評提醒</b>有人在 Threads 提到你的店或品牌的負面討論，我會通知你，由你決定怎麼回。</div>
+      <div class="rv"><b>熱門話題提醒</b>找出剛發布、正在升溫的相關貼文，優先去留言。</div>
     </div>
-  </section>
+    <div class="mid-cta rv"><a class="btn gold js-free" href="https://line.me/R/ti/p/@793hhvkh" target="_blank" rel="noopener">免費幫我找 3 篇</a><a class="btn ghost" href="#pricing">先看價格 ↓</a></div>
+  </div>
+</section>
 
+<!-- 6. 價格 -->
+<section class="sec" id="pricing">
+  <div class="wrap">
+    <div class="center rv"><span class="kicker">方案價格</span><h2>選一個適合你的節奏</h2><p class="lead">三個月為一期，分兩次付：開始前付一半，第二個月開始前付另一半。</p></div>
+    <div class="anchor rv">某代操公司公開的單則留言價 <b>NT$400</b>，100 則就是 <s>NT$40,000</s> → 主力方案 <b style="color:var(--gold-deep)">NT$19,800</b>，約 5 折</div>
+    <div class="plans">
+      <article class="plan rv">
+        <h3>基礎</h3><p class="for">先讓對的人開始看見你</p>
+        <p class="was"></p>
+        <p class="now">15,800<small> 元／月</small></p>
+        <p class="total">三個月共 47,400 元，分兩期</p>
+        <ul><li>每月 <b>80</b> 則海巡留言</li><li>定位與經營診斷</li><li>關鍵字監測、熱門話題提醒</li><li>每月報告</li><li class="off">受眾問題清單</li><li class="off">負評提醒</li><li class="off">主帳號發文</li></ul>
+        <a class="btn ghost" href="https://line.me/R/ti/p/@793hhvkh" target="_blank" rel="noopener">詢問基礎方案</a>
+      </article>
+      <article class="plan main rv">
+        <span class="ribbon">最推薦</span>
+        <h3>主力</h3><p class="for">穩定出現在正在找服務的人面前</p>
+        <p class="was">分開買 <s>NT$21,000</s></p>
+        <p class="now">19,800<small> 元／月</small></p>
+        <span class="save">每月省 1,200</span>
+        <p class="total">三個月共 59,400 元，分兩期</p>
+        <ul><li>每月 <b>100</b> 則海巡留言</li><li>定位與經營診斷</li><li>關鍵字監測、熱門話題提醒</li><li>每月報告</li><li><b>受眾問題清單</b></li><li class="off">負評提醒</li><li class="off">主帳號發文</li></ul>
+        <a class="btn" href="https://line.me/R/ti/p/@793hhvkh" target="_blank" rel="noopener">詢問主力方案 →</a>
+      </article>
+      <article class="plan rv">
+        <h3>全方位</h3><p class="for">海巡＋發文，一次交給我</p>
+        <p class="was">分開買 <s>NT$33,000</s></p>
+        <p class="now">28,800<small> 元／月</small></p>
+        <span class="save">每月省 4,200</span>
+        <p class="total">三個月共 86,400 元，分兩期</p>
+        <ul><li>每月 <b>100</b> 則海巡留言</li><li>定位與經營診斷</li><li>關鍵字監測、熱門話題提醒</li><li>每月報告</li><li><b>受眾問題清單</b></li><li><b>負評提醒</b></li><li>主帳號發文 <b>每月 20 篇</b></li></ul>
+        <a class="btn ghost" href="https://line.me/R/ti/p/@793hhvkh" target="_blank" rel="noopener">詢問全方位方案</a>
+      </article>
+    </div>
+    <div class="custom rv"><p><b style="color:var(--text)">需要更多發文、或有多個帳號？</b>　每月 40 篇以上發文、多帳號一起經營，可以客製報價。</p><a class="btn ghost" href="https://line.me/R/ti/p/@793hhvkh" target="_blank" rel="noopener">LINE 詢問客製</a></div>
+  </div>
+</section>
+
+<!-- 7. 三條路 -->
+<section class="sec alt">
+  <div class="wrap">
+    <div class="center rv"><span class="kicker">比較</span><h2>想做海巡，你有三條路</h2></div>
+    <div class="diff stg">
+      <div class="opt rv"><h3>買工具自己做</h3><p class="price">每月約 2 萬＋你的時間</p><ul><li class="y">工具幫你找文、生草稿</li><li class="n">還是要自己手動操作</li><li class="n">留言好不好，要自己判斷</li><li class="n">每天都要撥時間</li></ul></div>
+      <div class="opt me rv"><h3>交給 Jasmine <span class="badge">每則人工確認</span></h3><p class="price">NT$15,800 起／月</p><ul><li class="y">工具找文，我親自篩選和留言</li><li class="y">語氣先給你確認才開始</li><li class="y">每月報告，照數據調整</li><li class="y">需要的話，發文也能一起交給我</li></ul></div>
+      <div class="opt rv"><h3>找代操公司</h3><p class="price">約 3.5–8 萬／月</p><ul><li class="y">發文、海巡一起做</li><li class="n">多以發文為主，海巡是附帶</li><li class="n">多數要諮詢後才報價</li><li class="n">預算門檻高</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<!-- 8. 回本試算 -->
+<section class="sec">
+  <div class="wrap">
+    <div class="center rv"><span class="kicker">算算看</span><h2>多幾位客人，就打平？</h2></div>
+    <div class="calc rv">
+      <div>
+        <div class="field"><label>方案</label>
+          <div class="plan-pick" id="pick"><button data-p="15800">基礎 15,800</button><button data-p="19800" class="on">主力 19,800</button><button data-p="28800">全方位 28,800</button></div>
+        </div>
+        <div class="field"><label for="price">你的客單價 <output id="o-price">2,000 元</output></label><input id="price" type="range" min="500" max="10000" step="100" value="2000"></div>
+        <div class="field"><label for="times">一位客人一年回來幾次 <output id="o-times">4 次</output></label><input id="times" type="range" min="1" max="12" step="1" value="4"></div>
+      </div>
+      <div class="result">
+        <p>每個月多</p>
+        <div class="big"><span id="need">3</span><small> 位會回訪的新客</small></div>
+        <p>就能打平這個月的費用</p>
+        <div class="people" id="people"></div>
+        <p class="fine">算法：方案月費 ÷（客單價 × 一年回訪次數）。只是試算，不代表保證的成效。</p>
+      </div>
+    </div>
+    <div class="mid-cta rv"><a class="btn gold js-free" href="https://line.me/R/ti/p/@793hhvkh" target="_blank" rel="noopener">免費幫我找 3 篇</a></div>
+  </div>
+</section>
+
+<!-- 9. FAQ -->
+<section class="sec alt">
+  <div class="wrap">
+    <div class="center rv"><h2>常見問題</h2></div>
+    <div class="faq rv">
+      <details><summary>「免費找 3 篇」要做什麼？</summary><p>加 LINE 傳你的行業和地區，我會找出 3 篇潛在客人正在問的 Threads 貼文給你看。看完覺得不適合，不用回我也沒關係。</p></details>
+      <details><summary>留言是自動發的嗎？</summary><p>不是。工具負責找貼文、產生初稿，每則留言都由我確認後才發出。</p></details>
+      <details><summary>你怎麼用我的帳號？會動到我的資料嗎？</summary><p>由帳號本人授權，留言都以你的帳號發出。我只做海巡留言（全方位方案再加上發文），不會更動你的個人資料。合作結束後，建議你更改密碼。</p></details>
+      <details><summary>什麼時候開始留言？</summary><p>訪談完就開始，第 1 個月的則數就會做滿。</p></details>
+      <details><summary>全方位的 20 篇貼文誰寫？</summary><p>我寫。首月發文前先給你確認語氣，之後照確認過的風格執行，照片由你提供。</p></details>
+      <details><summary>可以只買一個月嗎？</summary><p>目前只提供三個月方案。前期要先完成定位、關鍵字和語氣設定，也需要時間累積數據。</p></details>
+      <details><summary>付款方式是什麼？</summary><p>三個月一期，分兩次付：開始前付一半，第二個月開始前付另一半。</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- 海巡筆記 -->
+<section class="sec">
+  <div class="wrap">
+    <div class="center rv"><span class="kicker">海巡筆記</span><h2>合作前，可以先看看這些文章</h2></div>
+    <div class="arts stg">
+      <a class="rv" href="https://jas-soul.com/2026/11/04/threads-patrol-guide/" target="_blank" rel="noopener"><b>Threads 海巡是什麼？</b><span>適合誰、怎麼做，以及怎麼看成效。</span></a>
+      <a class="rv" href="https://jas-soul.com/2026/11/04/threads-patrol-cost/" target="_blank" rel="noopener"><b>海巡代操費用怎麼看？</b><span>費用包含哪些工作，跟全包代操差在哪。</span></a>
+      <a class="rv" href="https://jas-soul.com/2026/11/05/hair-salon-threads-local-marketing/" target="_blank" rel="noopener"><b>髮廊怎麼找在地客戶？</b><span>剪髮、自然捲、染燙的海巡關鍵字與留言範例。</span></a>
+    </div>
+    <p class="arts-all rv"><a href="https://jas-soul.com/category/threads-patrol/" target="_blank" rel="noopener">看全部海巡文章 →</a></p>
+  </div>
+</section>
+
+<!-- 10. CTA -->
+<section class="sec cta">
+  <div class="wrap">
+    <h2 class="rv">先看看，你的客人在問什麼</h2>
+    <p class="lead rv">加 LINE 傳你的「行業＋地區」，我免費幫你找 3 篇潛在客人正在問的 Threads 貼文。</p>
+    <a class="btn rv js-free" href="https://line.me/R/ti/p/@793hhvkh" target="_blank" rel="noopener">免費幫我找 3 篇</a>
+    <p class="free-note rv">LINE：@793hhvkh・看完覺得不適合，不用回我也沒關係。</p>
+  </div>
+</section>
 </main>
+<footer class="foot"><nav><a href="../">首頁</a><a href="../ai-video/">短影音速剪</a><a href="https://selfmedia.jas-soul.com/" target="_blank" rel="noopener">自媒體陪跑</a><a href="https://www.instagram.com/jas.soulcareer/" target="_blank" rel="noopener">Instagram</a></nav><p>© 2026 Jasmine Tsai・Jas Soul</p></footer>
 
-<footer class="th-footer">
-  <p>© 2026 Jasmine Tsai・Jas Soul</p>
-</footer>
+<nav class="dock" aria-label="快速行動"><a class="btn gold js-free" href="https://line.me/R/ti/p/@793hhvkh" target="_blank" rel="noopener">免費幫我找 3 篇</a><a class="btn ghost" href="#pricing">看價格</a></nav>
+
 <script>
-(()=>{ /* LINE prefilled messages only work in the phone app; desktop keeps the add-friend page */
-  if(/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)) return;
-  document.querySelectorAll('a[href*="line.me/R/oaMessage/"]').forEach(a=>a.href='https://line.me/R/ti/p/@793hhvkh');
+(()=>{
+  const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  const fmt=n=>n.toLocaleString('en-US');
+
+  /* 手機點「免費找 3 篇」帶一句簡短訊息；電腦開加好友頁 */
+  if(/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)){
+    const u='https://line.me/R/oaMessage/%40793hhvkh/?'+encodeURIComponent('我想請你免費幫我找 3 篇');
+    document.querySelectorAll('.js-free').forEach(a=>a.href=u);
+  }
+
+  const io=new IntersectionObserver(es=>es.forEach(e=>{
+    if(!e.isIntersecting)return;
+    e.target.classList.add('in');io.unobserve(e.target);
+  }),{threshold:.12});
+  document.querySelectorAll('.rv,.road').forEach(el=>io.observe(el));
+
+  /* 回本試算 */
+  let plan=19800;
+  const price=document.getElementById('price'),times=document.getElementById('times'),need=document.getElementById('need'),people=document.getElementById('people');
+  const calc=()=>{
+    const p=+price.value,t=+times.value;
+    document.getElementById('o-price').textContent=fmt(p)+' 元';
+    document.getElementById('o-times').textContent=t+' 次';
+    const n=Math.max(1,Math.ceil(plan/(p*t)));
+    need.textContent=n;people.innerHTML='';
+    for(let i=0;i<Math.min(n,30);i++){const x=document.createElement('i');people.appendChild(x);setTimeout(()=>x.classList.add('on'),reduce?0:i*60)}
+  };
+  document.querySelectorAll('#pick button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('#pick button').forEach(x=>x.classList.remove('on'));b.classList.add('on');plan=+b.dataset.p;calc()}));
+  price.addEventListener('input',calc);times.addEventListener('input',calc);calc();
+
+  /* 首屏手機動畫 */
+  const track=document.getElementById('track'),target=document.getElementById('target'),reply=document.getElementById('reply'),typed=document.getElementById('typed'),p1=document.getElementById('pop1'),p2=document.getElementById('pop2');
+  const text='第一次染，可以帶兩三張喜歡的照片，也帶一張最怕染成的顏色，設計師比較好跟你確認😊';
+  const wait=ms=>new Promise(r=>setTimeout(r,ms));
+  const shift=()=>'translateY(-'+(target.offsetTop-14)+'px)';
+  async function loop(){
+    while(true){
+      track.style.transform='translateY(0)';target.classList.remove('hit');reply.classList.remove('on');typed.textContent='';p1.classList.remove('on');p2.classList.remove('on');
+      await wait(900);track.style.transform=shift();
+      await wait(1500);target.classList.add('hit');
+      await wait(900);reply.classList.add('on');
+      for(const ch of text){typed.textContent+=ch;await wait(50)}
+      await wait(600);p1.classList.add('on');
+      await wait(1000);p2.classList.add('on');
+      await wait(2600);
+    }
+  }
+  if(reduce){track.style.transform=shift();target.classList.add('hit');reply.classList.add('on');typed.textContent=text}else loop();
 })();
 </script>
 </body>
